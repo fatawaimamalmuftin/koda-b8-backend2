@@ -109,3 +109,37 @@ func (h *UserHandler) FindByID(ctx *gin.Context) {
 		Results:  user,
 	})
 }
+
+func (h *UserHandler) Update(ctx *gin.Context) {
+	id, err := strconv.Atoi(ctx.Param("id"))
+
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  "id harus berupa angka . . .",
+		})
+		return
+	}
+
+	email := ctx.PostForm("email")
+	pass := ctx.PostForm("pass")
+
+	user, err := h.svc.Update(id, &model.CreateUserRequest{
+		Email: email,
+		Pass:  pass,
+	})
+
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  err.Error(),
+		})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, lib.Response{
+		Succsess: true,
+		Massage:  "user telah di update . . .",
+		Results:  user,
+	})
+}
