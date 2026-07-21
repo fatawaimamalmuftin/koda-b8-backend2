@@ -39,7 +39,7 @@ func (r *UserRepo) Create(data *model.CreateUserRequest) (*model.User, error) {
 }
 
 func (r *UserRepo) FindByEmail(email string) (*model.User, error) {
-	query := `SELECT * FROM users WHERE email=$1`
+	query := `SELECT id_user,email,pass,createdat,updatedat FROM users WHERE email=$1`
 
 	var user model.User
 
