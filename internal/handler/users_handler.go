@@ -3,6 +3,7 @@ package handler
 import (
 	"fmt"
 	"net/http"
+	"strconv"
 
 	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/lib"
 	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/model"
@@ -80,5 +81,31 @@ func (h *UserHandler) FindAll(ctx *gin.Context) {
 		Succsess: true,
 		Massage:  "Berhasil ambil isi tabel . . .",
 		Results:  users,
+	})
+}
+
+func (h *UserHandler) FindByID(ctx *gin.Context) {
+	id, err := strconv.Atoi(ctx.Param("id"))
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  "id harus berupa angka . . .",
+		})
+		return
+	}
+
+	user, err := h.svc.FindByID(id)
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  err.Error(),
+		})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, lib.Response{
+		Succsess: true,
+		Massage:  "Sukses Get By id",
+		Results:  user,
 	})
 }
