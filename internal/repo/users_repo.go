@@ -88,3 +88,21 @@ func (r *UserRepo) FindAll() ([]model.User, error) {
 
 	return users, nil
 }
+
+func (r *UserRepo) FindByID(id int) (*model.User, error) {
+	query := `
+	SELECT id_user,email,pass,createdat,updatedat
+	FROM users
+	WHERE id_user=$1`
+
+	var user model.User
+
+	err := r.db.QueryRow(context.Background(), query, id).Scan(
+		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt,
+	)
+	if err != nil {
+		return nil, errors.New("user tidak di temukan . . .")
+	}
+
+	return &user, nil
+}
