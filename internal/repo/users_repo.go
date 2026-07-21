@@ -122,3 +122,17 @@ func (r *UserRepo) Update(id int, data *model.CreateUserRequest) (*model.User, e
 	}
 	return &user, nil
 }
+
+func (r *UserRepo) Delete(id int) error {
+	query := `DELETE FROM users WHERE id_user=$1`
+
+	result, err := r.db.Exec(context.Background(), query, id)
+	if err != nil {
+		return err
+	}
+
+	if result.RowsAffected() == 0 {
+		return errors.New("user tidak di temukan . . .")
+	}
+	return nil
+}
