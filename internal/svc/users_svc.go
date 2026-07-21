@@ -48,3 +48,7 @@ func (s *UserService) Login(email, pass string) (*model.User, error) {
 func (s *UserService) FindAll() ([]model.User, error) {
 	return s.repo.FindAll()
 }
+
+func (s *UserService) FindByID(id int) (*model.User, error) {
+	return s.repo.FindByID(id)
+}
