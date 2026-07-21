@@ -20,5 +20,7 @@ func main() {
 
 	r.PUT("/users/:id", container.UserHandler.Update)
 
+	r.DELETE("/users/:id", container.UserHandler.Delete)
+
 	r.Run(":8080")
 }
