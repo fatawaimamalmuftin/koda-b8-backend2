@@ -38,9 +38,7 @@ func (s *UserService) Login(email, pass string) (*model.User, error) {
 	if err != nil {
 		return nil, err
 	}
-	// fmt.Println("DB pass: ", user.Pass)
-	// fmt.Println("DB input: ", pass)
-
+	
 	if user.Pass != pass {
 		return nil, errors.New("password salah . . .")
 	}
