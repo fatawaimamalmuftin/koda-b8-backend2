@@ -1,11 +1,15 @@
+### regis / daftarin akun
 POST  http://localhost:8080/register
 Content-Type: application/x-www-form-urlencoded
 
 email=fatawaimamalmuftin@mail.com&pass=123456
 
-###
-
+### login / mencocokan email dan pass hasil input dengan yg ada di db
 POST http://localhost:8080/login
 Content-Type: application/x-www-form-urlencoded
 
 email=fatawaimamalmuftin@mail.com&pass=123456
+
+### ambil dan menampilkan seluruh isi db (sesuai tabel)
+GET http://localhost:8080/users
+Content-Type: application/x-www-form-urlencoded
