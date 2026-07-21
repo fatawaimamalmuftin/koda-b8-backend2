@@ -55,3 +55,36 @@ func (r *UserRepo) FindByEmail(email string) (*model.User, error) {
 
 	return &user, nil
 }
+
+func (r *UserRepo) FindAll() ([]model.User, error) {
+	query := `
+	SELECT id_user,email,pass,createdat,updatedat
+	FROM users
+	ORDER BY  id_users ASC`
+
+	rows, err := r.db.Query(context.Background(), query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var users []model.User
+
+	for rows.Next() {
+		var user model.User
+
+		err := rows.Scan(
+			&user.ID,
+			&user.Email,
+			&user.Pass,
+			&user.CreatedAt,
+			&user.UpdatedAt,
+		)
+		if err != nil {
+			return nil, err
+		}
+		users = append(users, user)
+	}
+
+	return users, nil
+}
