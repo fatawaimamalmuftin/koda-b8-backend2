@@ -52,3 +52,19 @@ func (s *UserService) FindAll() ([]model.User, error) {
 func (s *UserService) FindByID(id int) (*model.User, error) {
 	return s.repo.FindByID(id)
 }
+
+func (s *UserService) Update(id int, data *model.CreateUserRequest) (*model.User, error) {
+	//validasi input manual
+	if data.Email == "" {
+		return nil, errors.New("email wajib diisi . . .")
+	}
+
+	if data.Pass == "" {
+		return nil, errors.New("password wajib diisi . . .")
+	}
+
+	if len(data.Pass) < 4 {
+		return nil, errors.New("password minimal 4 char . . .")
+	}
+	return s.repo.Update(id, data)
+}
