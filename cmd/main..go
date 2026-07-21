@@ -14,5 +14,7 @@ func main() {
 
 	r.POST("/login", container.UserHandler.Login)
 
+	r.GET("/users", container.UserHandler.FindAll)
+
 	r.Run(":8080")
 }
