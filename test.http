@@ -2,7 +2,7 @@
 POST  http://localhost:8080/register
 Content-Type: application/x-www-form-urlencoded
 
-email=fatawaimamalmuftin@mail.com&pass=123456
+email=tesss@mail.com&pass=123456
 
 ### login / mencocokan email dan pass hasil input dengan yg ada di db
 POST http://localhost:8080/login
@@ -12,15 +12,19 @@ email=fatawaimamalmuftin@mail.com&pass=123456
 
 ### ambil dan menampilkan seluruh isi db (sesuai tabel)
 GET http://localhost:8080/users
+Authorization: hallo
 
 ### ambil user berdasarkan id
 GET http://localhost:8080/users/3
+Authorization: hallo
 
 ### ambil user sesuai id dan ubah
-PUT http://localhost:8080/users/3
+PUT http://localhost:8080/users/4
 Content-Type: application/x-www-form-urlencoded
+Authorization: hallo
 
-email=tes2@mail.com&pass=1234
+email=tes3@mail.com&pass=1234
 
 ### hapus berdasarkan id
-DELETE http://localhost:8080/users/5
+DELETE http://localhost:8080/users/6
+Authorization: hallo
