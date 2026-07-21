@@ -18,5 +18,7 @@ func main() {
 
 	r.GET("/users/:id", container.UserHandler.FindByID)
 
+	r.PUT("/users/:id", container.UserHandler.Update)
+
 	r.Run(":8080")
 }
