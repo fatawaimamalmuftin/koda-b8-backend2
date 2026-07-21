@@ -109,8 +109,8 @@ func (r *UserRepo) FindByID(id int) (*model.User, error) {
 
 func (r *UserRepo) Update(id int, data *model.CreateUserRequest) (*model.User, error) {
 	query := `
-	UPDATE users SET email=$1,pass=$2 updatedat=NOW()
-	RETURNING id_user,email,pass,createdat,upadatedat`
+	UPDATE users SET email=$1, pass=$2, updatedat=NOW() WHERE id_user=$3
+	RETURNING id_user,email,pass,createdat,updatedat`
 
 	var user model.User
 
