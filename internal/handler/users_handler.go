@@ -63,3 +63,22 @@ func (h *UserHandler) Login(ctx *gin.Context) {
 		Results:  user,
 	})
 }
+
+func (h *UserHandler) FindAll(ctx *gin.Context) {
+
+	users, err := h.svc.FindAll()
+
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  err.Error(),
+		})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, lib.Response{
+		Succsess: true,
+		Massage:  "Berhasil ambil isi tabel . . .",
+		Results:  users,
+	})
+}
