@@ -1,11 +1,11 @@
 package repo
 
 import (
+	"context"
 	"errors"
 
 	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/model"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"golang.org/x/net/context"
 )
 
 type UserRepo struct {
