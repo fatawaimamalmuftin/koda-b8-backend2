@@ -106,3 +106,19 @@ func (r *UserRepo) FindByID(id int) (*model.User, error) {
 
 	return &user, nil
 }
+
+func (r *UserRepo) Update(id int, data *model.CreateUserRequest) (*model.User, error) {
+	query := `
+	UPDATE users SET email=$1,pass=$2 updatedat=NOW()
+	RETURNING id_user,email,pass,createdat,upadatedat`
+
+	var user model.User
+
+	err := r.db.QueryRow(context.Background(), query, data.Email, data.Pass, id).Scan(
+		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt,
+	)
+	if err != nil {
+		return nil, errors.New("user tidak di temukan . . .")
+	}
+	return &user, nil
+}
