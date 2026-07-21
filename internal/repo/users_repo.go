@@ -60,7 +60,7 @@ func (r *UserRepo) FindAll() ([]model.User, error) {
 	query := `
 	SELECT id_user,email,pass,createdat,updatedat
 	FROM users
-	ORDER BY  id_users ASC`
+	ORDER BY  id_user ASC`
 
 	rows, err := r.db.Query(context.Background(), query)
 	if err != nil {
