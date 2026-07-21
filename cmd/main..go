@@ -11,9 +11,9 @@ func main() {
 
 	r := gin.Default()
 
-	r.POST("/register", middleware.Auth(), container.UserHandler.Create)
+	r.POST("/register", container.UserHandler.Create)
 
-	r.POST("/login", middleware.Auth(), container.UserHandler.Login)
+	r.POST("/login", container.UserHandler.Login)
 
 	r.GET("/users", middleware.Auth(), container.UserHandler.FindAll)
 
