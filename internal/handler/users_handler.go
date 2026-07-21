@@ -22,16 +22,6 @@ func NewUserHandler(svc *svc.UserService) *UserHandler {
 
 func (h *UserHandler) Create(ctx *gin.Context) {
 
-	// var form model.CreateUserRequest
-
-	// ctx.ShouldBind(&form)
-	// if err != nil {
-	// 	ctx.JSON(http.StatusBadRequest, lib.Response{
-	// 		Succsess: false,
-	// 		Massage:  err.Error(),
-	// 	})
-	// }
-
 	email := ctx.PostForm("email")
 	pass := ctx.PostForm("pass")
 
