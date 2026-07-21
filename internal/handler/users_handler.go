@@ -143,3 +143,28 @@ func (h *UserHandler) Update(ctx *gin.Context) {
 		Results:  user,
 	})
 }
+
+func (h *UserHandler) Delete(ctx *gin.Context) {
+	id, err := strconv.Atoi(ctx.Param("id"))
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  "id harus berupa angka . . .",
+		})
+		return
+	}
+
+	err = h.svc.Delete(id)
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  err.Error(),
+		})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, lib.Response{
+		Succsess: true,
+		Massage:  "user telah di hapus",
+	})
+}
