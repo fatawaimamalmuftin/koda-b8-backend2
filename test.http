@@ -21,3 +21,6 @@ PUT http://localhost:8080/users/3
 Content-Type: application/x-www-form-urlencoded
 
 email=tes2@mail.com&pass=1234
+
+### hapus berdasarkan id
+DELETE http://localhost:8080/users/5
