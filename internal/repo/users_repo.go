@@ -23,12 +23,12 @@ func (r *UserRepo) Create(data *model.CreateUserRequest) (*model.User, error) {
 
 	query := `INSERT INTO users(email, pass)
 	VALUES($1,$2)
-	RETURNING id_user,email,pass,createdat,updatedat`
+	RETURNING id_user,email,pass,createdat,updatedat,profile`
 
 	var user model.User
 
 	err := r.db.QueryRow(context.Background(), query, data.Email, data.Pass).Scan(
-		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt,
+		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt, &user.Profile,
 	)
 
 	if err != nil {
@@ -39,14 +39,14 @@ func (r *UserRepo) Create(data *model.CreateUserRequest) (*model.User, error) {
 }
 
 func (r *UserRepo) FindByEmail(email string) (*model.User, error) {
-	query := `SELECT id_user,email,pass,createdat,updatedat FROM users WHERE email=$1`
+	query := `SELECT id_user,email,pass,createdat,updatedat,profile FROM users WHERE email=$1`
 
 	var user model.User
 
 	err := r.db.QueryRow(
 		context.Background(), query, email,
 	).Scan(
-		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt,
+		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt, &user.Profile,
 	)
 
 	if err != nil {
@@ -58,7 +58,7 @@ func (r *UserRepo) FindByEmail(email string) (*model.User, error) {
 
 func (r *UserRepo) FindAll() ([]model.User, error) {
 	query := `
-	SELECT id_user,email,pass,createdat,updatedat
+	SELECT id_user,email,pass,createdat,updatedat,profile
 	FROM users
 	ORDER BY  id_user ASC`
 
@@ -74,11 +74,7 @@ func (r *UserRepo) FindAll() ([]model.User, error) {
 		var user model.User
 
 		err := rows.Scan(
-			&user.ID,
-			&user.Email,
-			&user.Pass,
-			&user.CreatedAt,
-			&user.UpdatedAt,
+			&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt, &user.Profile,
 		)
 		if err != nil {
 			return nil, err
@@ -91,14 +87,14 @@ func (r *UserRepo) FindAll() ([]model.User, error) {
 
 func (r *UserRepo) FindByID(id int) (*model.User, error) {
 	query := `
-	SELECT id_user,email,pass,createdat,updatedat
+	SELECT id_user,email,pass,createdat,updatedat,profile
 	FROM users
 	WHERE id_user=$1`
 
 	var user model.User
 
 	err := r.db.QueryRow(context.Background(), query, id).Scan(
-		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt,
+		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt, &user.Profile,
 	)
 	if err != nil {
 		return nil, errors.New("user tidak di temukan . . .")
@@ -110,12 +106,12 @@ func (r *UserRepo) FindByID(id int) (*model.User, error) {
 func (r *UserRepo) Update(id int, data *model.CreateUserRequest) (*model.User, error) {
 	query := `
 	UPDATE users SET email=$1, pass=$2, updatedat=NOW() WHERE id_user=$3
-	RETURNING id_user,email,pass,createdat,updatedat`
+	RETURNING id_user,email,pass,createdat,updatedat,profile`
 
 	var user model.User
 
 	err := r.db.QueryRow(context.Background(), query, data.Email, data.Pass, id).Scan(
-		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt,
+		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt, &user.Profile,
 	)
 	if err != nil {
 		return nil, errors.New("user tidak di temukan . . .")

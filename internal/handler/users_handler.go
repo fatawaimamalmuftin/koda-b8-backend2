@@ -168,3 +168,26 @@ func (h *UserHandler) Delete(ctx *gin.Context) {
 		Massage:  "user telah di hapus",
 	})
 }
+
+// func (h *UserHandler) Upload(ctx *gin.Context) {
+// 	id, _ := strconv.Atoi(ctx.Param("id"))
+
+// 	file, err := ctx.FormFile("picture")
+// 	if err != nil {
+// 		ctx.JSON(http.StatusBadRequest, lib.Response{
+// 			Succsess: false,
+// 			Massage:  err.Error(),
+// 		})
+// 		return
+// 	}
+
+// 	ext := filepath.Ext(file.Filename)
+// 	fileName := fmt.Sprintf("user-picture-%d%s", id, ext)
+// 	dst := filepath.Join("uploads", filepath.Base(fileName))
+
+// 	ctx.SaveUploadedFile(file, dst)
+// 	userId := int64(id)
+// 	h.svc.upload(&userId, &model.UploadPicureRequest{
+// 		Picture: dst,
+// 	})
+// }

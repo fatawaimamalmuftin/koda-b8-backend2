@@ -8,6 +8,7 @@ type User struct {
 	Pass      string    `json:"pass"`
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
+	Profile   *string   `json:"profile"`
 }
 
 type CreateUserRequest struct {
