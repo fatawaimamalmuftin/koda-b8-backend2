@@ -183,7 +183,7 @@ func (h *UserHandler) UploadProfile(ctx *gin.Context) {
 		return
 	}
 
-	fileName := fmt.Sprintf("user-picture-%d%s", id, filepath.Ext(file.Filename))
+	fileName := fmt.Sprintf("id_user-picture-%d%s", id, filepath.Ext(file.Filename))
 
 	path := filepath.Join("uploads", fileName)
 
