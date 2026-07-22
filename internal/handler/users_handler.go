@@ -3,6 +3,8 @@ package handler
 import (
 	"fmt"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strconv"
 
 	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/lib"
@@ -169,25 +171,44 @@ func (h *UserHandler) Delete(ctx *gin.Context) {
 	})
 }
 
-// func (h *UserHandler) Upload(ctx *gin.Context) {
-// 	id, _ := strconv.Atoi(ctx.Param("id"))
+func (h *UserHandler) UploadProfile(ctx *gin.Context) {
 
-// 	file, err := ctx.FormFile("picture")
-// 	if err != nil {
-// 		ctx.JSON(http.StatusBadRequest, lib.Response{
-// 			Succsess: false,
-// 			Massage:  err.Error(),
-// 		})
-// 		return
-// 	}
+	id, _ := strconv.Atoi(ctx.Param("id"))
+	file, err := ctx.FormFile("picture")
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  "id harus berupa angka",
+		})
+		return
+	}
 
-// 	ext := filepath.Ext(file.Filename)
-// 	fileName := fmt.Sprintf("user-picture-%d%s", id, ext)
-// 	dst := filepath.Join("uploads", filepath.Base(fileName))
+	fileName := fmt.Sprintf("user-picture-%d%s", id, filepath.Ext(file.Filename))
 
-// 	ctx.SaveUploadedFile(file, dst)
-// 	userId := int64(id)
-// 	h.svc.upload(&userId, &model.UploadPicureRequest{
-// 		Picture: dst,
-// 	})
-// }
+	path := filepath.Join("uploads", fileName)
+
+	err = ctx.SaveUploadedFile(file, path)
+	if err != nil {
+		ctx.JSON(http.StatusInternalServerError, lib.Response{
+			Succsess: false,
+			Massage:  err.Error(),
+		})
+		return
+	}
+
+	err = h.svc.UpdateProfile(id, &path)
+	if err != nil {
+		os.Remove(path)
+
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  err.Error(),
+		})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, lib.Response{
+		Succsess: true,
+		Massage:  "Profile berhasil di upload . . .",
+	})
+}
