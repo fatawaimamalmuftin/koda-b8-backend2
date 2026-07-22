@@ -28,3 +28,15 @@ email=tes3@mail.com&pass=1234
 ### hapus berdasarkan id
 DELETE http://localhost:8080/users/6
 Authorization: hallo
+
+### upload profile
+PATCH http://localhost:8080/users/1/profile
+Authorization: hallo
+Content-Type: multipart/form-data; boundary=WebkitBoundaryLine
+
+--WebkitBoundaryLine
+Content-Disposition: form-data; name="profile"; filename="avatar.png"
+Content-Type: image/png
+
+< ./avatar.png
+--WebkitFormBoundaryLine--
