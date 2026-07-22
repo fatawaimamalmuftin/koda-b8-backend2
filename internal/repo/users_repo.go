@@ -132,3 +132,18 @@ func (r *UserRepo) Delete(id int) error {
 	}
 	return nil
 }
+
+func (r *UserRepo) UpdateProfile(id int, profile *string) error {
+
+	query := `UPDATE users SET profile=$1, updatedat=NOW() WHERE id_user=$2`
+
+	results, err := r.db.Exec(context.Background(), query, profile, id)
+	if err != nil {
+		return err
+	}
+
+	if results.RowsAffected() == 0 {
+		return errors.New("user tidak di temukan . . .")
+	}
+	return nil
+}
