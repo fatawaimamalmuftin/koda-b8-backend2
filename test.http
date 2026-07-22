@@ -39,4 +39,4 @@ Content-Disposition: form-data; name="profile"; filename="avatar.png"
 Content-Type: image/png
 
 < ./avatar.png
-------WebKitFormBoundary--
+------WebKitFormBoundary
