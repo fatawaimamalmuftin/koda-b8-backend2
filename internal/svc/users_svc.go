@@ -72,3 +72,7 @@ func (s *UserService) Update(id int, data *model.CreateUserRequest) (*model.User
 func (s *UserService) Delete(id int) error {
 	return s.repo.Delete(id)
 }
+
+func (s *UserService) UpdateProfile(id int, profile *string) error {
+	return s.repo.UpdateProfile(id, profile)
+}
