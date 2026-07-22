@@ -23,5 +23,7 @@ func main() {
 
 	r.DELETE("/users/:id", middleware.Auth(), container.UserHandler.Delete)
 
+	r.PATCH("/users/:id/profile", middleware.Auth(), container.UserHandler.UploadProfile)
+
 	r.Run(":8080")
 }
