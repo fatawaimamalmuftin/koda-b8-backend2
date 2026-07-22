@@ -3,15 +3,23 @@ package database
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/joho/godotenv"
 )
 
 func NewDB() (*pgxpool.Pool, error) {
 
+	err := godotenv.Load()
+	if err != nil {
+		return nil, err
+	}
+
+	dbURL := os.Getenv("DATABASE_URL")
+
 	db, err := pgxpool.New(
-		context.Background(),
-		"postgres://admin:1234@localhost:5432/backendLogin",
+		context.Background(), dbURL,
 	)
 
 	if err != nil {
