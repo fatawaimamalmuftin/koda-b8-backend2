@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"time"
 
 	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/lib"
 	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/model"
@@ -173,17 +174,36 @@ func (h *UserHandler) Delete(ctx *gin.Context) {
 
 func (h *UserHandler) UploadProfile(ctx *gin.Context) {
 
-	id, _ := strconv.Atoi(ctx.Param("id"))
-	file, err := ctx.FormFile("picture")
+	id, err := strconv.Atoi(ctx.Param("id"))
 	if err != nil {
 		ctx.JSON(http.StatusBadRequest, lib.Response{
 			Succsess: false,
-			Massage:  "id harus berupa angka",
+			Massage:  "id ga valid . . .",
 		})
 		return
 	}
 
-	fileName := fmt.Sprintf("id_user-picture-%d%s", id, filepath.Ext(file.Filename))
+	user, err := h.svc.FindByID(id)
+	if err != nil {
+		ctx.JSON(http.StatusNotFound, lib.Response{
+			Succsess: false,
+			Massage:  err.Error(),
+		})
+		return
+	}
+
+	file, err := ctx.FormFile("profile")
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  "profile wajib diisi",
+		})
+		return
+	}
+
+	fileName := fmt.Sprintf(
+		"id_user=%d_%d%s",
+		id, time.Now().Unix(), filepath.Ext(file.Filename))
 
 	path := filepath.Join("uploads", fileName)
 
@@ -196,9 +216,13 @@ func (h *UserHandler) UploadProfile(ctx *gin.Context) {
 		return
 	}
 
+	if user.Profile != nil {
+		_ = os.Remove(path)
+	}
+
 	err = h.svc.UpdateProfile(id, &path)
 	if err != nil {
-		os.Remove(path)
+		_ = os.Remove(path)
 
 		ctx.JSON(http.StatusBadRequest, lib.Response{
 			Succsess: false,

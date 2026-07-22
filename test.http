@@ -32,11 +32,11 @@ Authorization: hallo
 ### upload profile
 PATCH http://localhost:8080/users/1/profile
 Authorization: hallo
-Content-Type: multipart/form-data; boundary=WebkitBoundaryLine
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary
 
---WebkitBoundaryLine
+------WebKitFormBoundary
 Content-Disposition: form-data; name="profile"; filename="avatar.png"
 Content-Type: image/png
 
 < ./avatar.png
---WebkitFormBoundaryLine--
+------WebKitFormBoundary--
