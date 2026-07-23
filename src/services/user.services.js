@@ -1,6 +1,6 @@
 import api from "../API/axios";
 
-export default async function getUsers() {
+export async function getUsers() {
     try {
         const res = await api.get("/users", {
             headers: {
@@ -11,4 +11,9 @@ export default async function getUsers() {
     } catch (err) {
         return console.log("error : ", err)
     }
+}
+
+export async function createUser(user) {
+    const res = await api.post("/register", user)
+    return res.data
 }
