@@ -1,24 +1,20 @@
 import { useEffect, useState } from "react";
-import api from "../API/axios";
+import getUsers from "../services/user.services";
 
 export default function Users() {
     const [users, setUsers] = useState([])
 
     useEffect(() => {
-        async function getUsers() {
+        async function load() {
             try {
-                const res = await api.get("/users", {
-                    headers: {
-                        Authorization: "hallo"
-                    }
-                })
-                console.log("results: ", res.data.results)
-                setUsers(res.data.results)
-            } catch (error) {
-                console.log(error)
+                const data = await getUsers()
+                console.log("hasil load :", data)
+                setUsers(data)
+            } catch (err) {
+                return console.log("Error : ", err)
             }
         }
-        getUsers()
+        load()
     }, [])
 
     return (
