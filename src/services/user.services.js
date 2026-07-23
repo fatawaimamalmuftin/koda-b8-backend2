@@ -20,3 +20,21 @@ export async function createUser(user) {
 
     return res.data;
 }
+
+export async function uploadProfile(id, profile) {
+    const formData = new FormData();
+
+    formData.append("profile", profile);
+
+    const res = await api.patch(
+        `/users/${id}/profile`,
+        formData,
+        {
+            headers: {
+                Authorization: "hallo",
+            },
+        }
+    );
+
+    return res.data;
+}
