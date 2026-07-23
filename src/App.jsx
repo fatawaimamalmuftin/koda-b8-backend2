@@ -1,8 +1,7 @@
-import UseForm from "./components/UseForm";
-
+import Users from "./pages/Users";
 export default function App() {
 
   return (
-    <UseForm />
+    <Users />
   );
 }
