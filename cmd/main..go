@@ -15,8 +15,8 @@ func main() {
 
 	r.Use(func(ctx *gin.Context) {
 		ctx.Header("Access-Control-Allow-Origin", "http://localhost:5173")
-		// ctx.Header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
-		// ctx.Header("Access-Control-Allow-Headers", "Authorization, Content-Type")
+		ctx.Header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
+		ctx.Header("Access-Control-Allow-Headers", "Authorization, Content-Type")
 
 		if ctx.Request.Method == "OPTIONS" {
 			ctx.AbortWithStatus(http.StatusOK)
