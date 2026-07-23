@@ -26,7 +26,7 @@ export default function Users() {
             <h1>Data users psql</h1>
 
             <div>
-                {JSON.stringify(users, null, 2)}
+                {JSON.stringify(users)}
             </div>
         </div>
     )
