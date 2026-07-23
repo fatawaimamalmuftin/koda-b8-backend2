@@ -9,6 +9,6 @@ export default async function getUsers() {
         })
         return res.data.results;
     } catch (err) {
-        console.log("error : ", err)
+        return console.log("error : ", err)
     }
 }
